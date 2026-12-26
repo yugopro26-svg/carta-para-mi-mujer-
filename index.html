@@ -28,8 +28,8 @@ button{font-family:inherit}
 #movie.show{display:flex;animation:appear 1.5s ease}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.5s ease,visibility 1.5s ease}
 .slide.active{opacity:1;visibility:visible}
-.slide img{position:absolute;left:50%;top:50%;width:100svh;height:100vw;max-width:none;max-height:none;object-fit:contain;background:#090713;transform:translate(-50%,-50%) rotate(90deg) scale(1);transition:transform 7s linear}
-.slide.active img{transform:translate(-50%,-50%) rotate(90deg) scale(1.09)}
+.slide img{position:absolute;left:50%;top:50%;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#090713;transform:translate(-50%,-50%) scale(1);transition:transform 7s linear}
+.slide.active img{transform:translate(-50%,-50%) scale(1.05)}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.04) 70%)}
 .slide-caption{position:absolute;z-index:2;bottom:12%;left:50%;transform:translateX(-50%);width:90%;max-width:850px;text-align:center;color:#fff4ee;text-shadow:0 2px 15px #000;animation:captionIn 1.5s ease}
 .slide-caption h2{font-size:clamp(25px,5vw,43px);font-weight:normal;margin-bottom:14px}
@@ -56,7 +56,7 @@ button{font-family:inherit}
 #videoScene.show{display:flex;animation:appear 2s ease}
 .video-content{width:min(650px,100%)}
 .video-content h2{color:#f4d8e7;font-size:clamp(25px,4vw,38px);font-weight:normal;margin-bottom:25px}
-#ourVideo{width:auto;height:min(65vw,480px);max-height:65vw;max-width:none;display:block;margin:70px auto;border:2px solid #d7b58b;border-radius:14px;background:#080713;box-shadow:0 10px 40px #0008;transform:rotate(90deg)}
+#ourVideo{display:block;width:auto;height:65vh;max-height:520px;max-width:90vw;object-fit:contain;margin:25px auto;border:2px solid #d7b58b;border-radius:14px;background:#080713;box-shadow:0 10px 40px #0008;transform:none}
 .video-caption{margin-top:20px;color:#e8cddd;font-size:15px}
 .video-play-overlay{display:none;margin:18px auto 0}
 .video-play-overlay.show{display:inline-block}
@@ -139,7 +139,7 @@ button{font-family:inherit}
 <section id="videoScene">
   <div class="video-content">
     <h2>Y esta aventura todavía tiene mucho por delante... ❤️</h2>
-    <video id="ourVideo" playsinline preload="auto">
+    <video id="ourVideo" playsinline preload="metadata">
       <source src="nuestro-video.mp4" type="video/mp4">
       Tu navegador no puede reproducir este video.
     </video>
@@ -303,7 +303,9 @@ function startMusic() {
   musicRequested = true;
   if (!musicReady || !musicPlayer) return;
   musicPlayer.setVolume(45);
-  musicPlayer.playVideo();
+  if (musicPlayer.getPlayerState && musicPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+    musicPlayer.playVideo();
+  }
 }
 function lowerMusicForVideo() {
   if (musicReady && musicPlayer) musicPlayer.setVolume(15);
@@ -321,28 +323,60 @@ function beginExperience() {
   openingScene.classList.add("show");
 }
 
-/* INICIO */
+/* EXPERIENCIA SINCRONIZADA CON LA CANCIÓN */
 let storyStarted = false;
-function startStory() {
-  if (storyStarted) return;
-  storyStarted = true;
-  startMusic();
-  setTimeout(startMovie, 1200);
-}
-
-/* FOTOGRAFÍAS */
+let currentSlide = 0;
+let movieTimer = null;
+let letterTimer = null;
+let finalTimer = null;
+let songStartClock = 0;
+let songEndClock = 0;
+let photoDuration = 0;
+let letterDurationMs = 48000;
 const slides = document.querySelectorAll(".slide");
 const movieCounter = document.getElementById("counter");
 const progressBar = document.getElementById("progressBar");
-const slideDuration = 6500;
-let currentSlide = 0, movieTimer;
+const ourVideo = document.getElementById("ourVideo");
+const letterBody = document.getElementById("letterBody");
+
+function beginExperience() {
+  startMusic();
+  document.getElementById("welcomeGate").style.display = "none";
+  document.getElementById("scene1").classList.add("show");
+}
+
+function startStory() {
+  if (storyStarted) return;
+  storyStarted = true;
+
+  // La música ya empezó en la pantalla previa. Tomamos su tiempo real restante.
+  const duration = (musicReady && musicPlayer && musicPlayer.getDuration)
+    ? musicPlayer.getDuration() : 267;
+  const elapsed = (musicReady && musicPlayer && musicPlayer.getCurrentTime)
+    ? musicPlayer.getCurrentTime() : 0;
+  const remaining = Math.max(90, duration - elapsed);
+
+  // Reservamos tiempo generoso para leer la carta, ver el video y el cierre.
+  const videoLength = Number.isFinite(ourVideo.duration) && ourVideo.duration > 0
+    ? ourVideo.duration : 15;
+  letterDurationMs = Math.min(58000, Math.max(42000, remaining * 0.22));
+  const finalWindow = 12;
+  const photoBudget = Math.max(80, remaining - letterWindow - videoLength - finalWindow);
+  photoDuration = photoBudget / slides.length;
+
+  songStartClock = Date.now() - elapsed * 1000;
+  songEndClock = Date.now() + remaining * 1000;
+
+  startMovie();
+}
 
 function startMovie() {
   document.getElementById("movie").classList.add("show");
   document.getElementById("movie").scrollIntoView({behavior:"smooth"});
   currentSlide = 0;
-  showSlide(currentSlide);
+  showSlide(0);
 }
+
 function showSlide(index) {
   slides.forEach(slide => slide.classList.remove("active"));
   slides[index].classList.add("active");
@@ -353,22 +387,22 @@ function showSlide(index) {
   progressBar.style.transition = "none";
   progressBar.style.width = "0%";
   requestAnimationFrame(() => {
-    progressBar.style.transition = `width ${slideDuration}ms linear`;
+    progressBar.style.transition = `width ${photoDuration}ms linear`;
     progressBar.style.width = "100%";
   });
 
   clearTimeout(movieTimer);
   movieTimer = setTimeout(() => {
     if (index < slides.length - 1) {
-      currentSlide++;
+      currentSlide = index + 1;
       showSlide(currentSlide);
     } else {
       showLetter();
     }
-  }, slideDuration);
+  }, photoDuration);
 }
 
-/* CARTA ANTES DEL VIDEO */
+/* CARTA: se reserva una ventana de lectura dentro del tiempo de la canción */
 let letterOpened = false;
 function showLetter() {
   clearTimeout(movieTimer);
@@ -377,7 +411,6 @@ function showLetter() {
   if (letterOpened) return;
   letterOpened = true;
 
-  const letterBody = document.getElementById("letterBody");
   const walker = document.createTreeWalker(letterBody, NodeFilter.SHOW_TEXT);
   const textNodes = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode);
@@ -395,21 +428,31 @@ function showLetter() {
     node.parentNode.replaceChild(fragment, node);
   });
 
+  
   setTimeout(() => {
     document.getElementById("waxSeal").classList.add("show");
     document.getElementById("letterNext").classList.add("show");
-  }, index * 8 + 1000);
+  }, Math.min(index * 8 + 1000, 12000));
+
+  // Si no se pulsa el botón, la experiencia continúa automáticamente.
+  clearTimeout(letterTimer);
+  letterTimer = setTimeout(() => {
+    if (!document.getElementById("videoScene").classList.contains("show")) startVideo();
+  }, letterDurationMs);
 }
 
 /* VIDEO Y VOLUMEN */
-const ourVideo = document.getElementById("ourVideo");
 function startVideo() {
+  if (document.getElementById("videoScene").classList.contains("show")) return;
+  clearTimeout(letterTimer);
+  document.getElementById("letterNext").classList.remove("show");
   document.getElementById("videoScene").classList.add("show");
   document.getElementById("videoScene").scrollIntoView({behavior:"smooth"});
   lowerMusicForVideo();
   ourVideo.currentTime = 0;
   playOurVideo();
 }
+
 function playOurVideo() {
   const playButton = document.getElementById("videoPlayButton");
   ourVideo.play().then(() => {
@@ -418,7 +461,20 @@ function playOurVideo() {
     playButton.classList.add("show");
   });
 }
-ourVideo.addEventListener("ended", showFinalScene);
+
+ourVideo.addEventListener("ended", () => {
+  // El cierre se alinea con el final de la canción, aunque el video termine antes.
+  const wait = Math.max(0, songEndClock - Date.now());
+  clearTimeout(finalTimer);
+  finalTimer = setTimeout(showFinalScene, wait);
+});
+
+// Si el video tarda en cargar, no dejamos que la canción termine sin mostrar el cierre.
+ourVideo.addEventListener("error", () => {
+  const wait = Math.max(0, songEndClock - Date.now());
+  clearTimeout(finalTimer);
+  finalTimer = setTimeout(showFinalScene, wait);
+});
 
 /* FINAL: OSCURIDAD Y LÁMPARA */
 function showFinalScene() {
