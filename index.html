@@ -350,22 +350,29 @@ function startStory() {
   storyStarted = true;
 
   // La música ya empezó en la pantalla previa. Tomamos su tiempo real restante.
-  const duration = (musicReady && musicPlayer && musicPlayer.getDuration)
-    ? musicPlayer.getDuration() : 267;
-  const elapsed = (musicReady && musicPlayer && musicPlayer.getCurrentTime)
-    ? musicPlayer.getCurrentTime() : 0;
+  const reportedDuration = (musicReady && musicPlayer && musicPlayer.getDuration)
+    ? Number(musicPlayer.getDuration()) : 0;
+  const duration = Number.isFinite(reportedDuration) && reportedDuration > 0
+    ? reportedDuration : 267;
+  const reportedElapsed = (musicReady && musicPlayer && musicPlayer.getCurrentTime)
+    ? Number(musicPlayer.getCurrentTime()) : 0;
+  const elapsed = Number.isFinite(reportedElapsed) && reportedElapsed > 0
+    ? reportedElapsed : 0;
   const remaining = Math.max(90, duration - elapsed);
 
-  // Reservamos tiempo generoso para leer la carta, ver el video y el cierre.
+  // Repartimos el tiempo restante entre fotos, carta, video y cierre.
   const videoLength = Number.isFinite(ourVideo.duration) && ourVideo.duration > 0
     ? ourVideo.duration : 15;
   letterDurationMs = Math.min(58000, Math.max(42000, remaining * 0.22));
   const finalWindow = 12;
-  const photoBudget = Math.max(80, remaining - letterWindow - videoLength - finalWindow);
-  photoDuration = photoBudget / slides.length;
+  const photoBudget = Math.max(40, remaining - (letterDurationMs / 1000) - videoLength - finalWindow);
+  photoDuration = (photoBudget * 1000) / slides.length;
 
   songStartClock = Date.now() - elapsed * 1000;
   songEndClock = Date.now() + remaining * 1000;
+
+  // Esta llamada faltaba: sin ella las fotografías nunca comenzaban.
+  startMovie();
 
   startMovie();
 }
