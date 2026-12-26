@@ -32,8 +32,8 @@ body {
 .scene {
   position: relative;
   width: 100%;
-  min-height: 100svh;
   height: 100svh;
+  min-height: 580px;
   overflow: hidden;
   background: linear-gradient(
     to bottom,
@@ -252,6 +252,29 @@ body {
   right: 24px;
 }
 
+/* SELLO DE LACRE */
+
+.wax-seal {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #f5c7ae;
+  font-size: 30px;
+  background:
+    radial-gradient(circle at 35% 30%,
+    #c95c58, #861f32 65%, #581526);
+  border: 3px solid #a84c4d;
+  box-shadow:
+    0 5px 12px #69402b50,
+    inset 0 2px 5px #ffffff40;
+  transform: rotate(-12deg);
+  animation: sealAppear 1.5s ease both;
+}
+
 .letter-top {
   text-align: center;
   margin-bottom: 38px;
@@ -330,20 +353,7 @@ body {
   color: #a0835d;
 }
 
-.back-btn {
-  margin-top: 30px;
-  padding: 12px 22px;
-  border: 1px solid #d2b58b;
-  background: transparent;
-  color: #ead9b9;
-  border-radius: 30px;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-/* =================================
-   ANIMACIONES
-================================= */
+/* ANIMACIONES */
 
 @keyframes appear {
   from {
@@ -367,16 +377,37 @@ body {
   }
 }
 
+@keyframes sealAppear {
+  from {
+    opacity: 0;
+    transform: scale(1.5) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+@keyframes characterIn {
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes heartbeat {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.15); }
 }
 
-/* =================================
-   ADAPTACIÓN A CELULARES
-================================= */
+.typed-char {
+  opacity: 0;
+  animation: characterIn .01s linear forwards;
+}
+
+/* CELULARES */
 
 @media(max-width: 500px) {
+
   .title {
     top: 12%;
   }
@@ -400,6 +431,16 @@ body {
   #letterScene {
     padding: 35px 12px;
   }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .wax-seal,
+  .parchment,
+  .title,
+  .heart {
+    animation: none;
+  }
 }
 
 </style>
@@ -407,7 +448,9 @@ body {
 
 <body>
 
-<!-- PRIMERA ESCENA -->
+<!-- =================================
+     PRIMERA ESCENA
+================================= -->
 
 <section class="scene" id="scene">
 
@@ -425,17 +468,22 @@ body {
     <button class="start" onclick="openSurprise()">
       Inicia la aventura ✨
     </button>
+
     <p class="hint">HECHO CON MUCHO AMOR</p>
   </div>
 
 </section>
 
 
-<!-- SEGUNDA ESCENA -->
+<!-- =================================
+     SEGUNDA ESCENA
+================================= -->
 
 <section id="next">
 
-  <div class="eyebrow">UN CAPÍTULO DE NUESTRA HISTORIA</div>
+  <div class="eyebrow">
+    UN CAPÍTULO DE NUESTRA HISTORIA
+  </div>
 
   <h2>Mi persona favorita ❤️</h2>
 
@@ -455,11 +503,15 @@ body {
 </section>
 
 
-<!-- TERCERA ESCENA: CARTA FILOSÓFICA -->
+<!-- =================================
+     TERCERA ESCENA: CARTA
+================================= -->
 
 <section id="letterScene">
 
   <article class="parchment">
+
+    <div class="wax-seal">♥</div>
 
     <header class="letter-top">
 
@@ -469,11 +521,13 @@ body {
 
       <h2>Una carta para ti</h2>
 
-      <div class="ornament">──────── ✦ ────────</div>
+      <div class="ornament">
+        ──────── ✦ ────────
+      </div>
 
     </header>
 
-    <div class="letter-body">
+    <div class="letter-body" id="letterBody">
 
       <p class="opening">
         A ti, que te convertiste en una bonita casualidad...
@@ -536,7 +590,10 @@ body {
 
     <footer class="letter-footer">
       ESCRITO CON EL CORAZÓN
-      <div style="margin-top:12px">✦ ✧ ✦</div>
+
+      <div style="margin-top:12px">
+        ✦ ✧ ✦
+      </div>
     </footer>
 
   </article>
@@ -565,7 +622,10 @@ function resize() {
   W = rect.width;
   H = rect.height;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    2
+  );
 
   canvas.width = W * dpr;
   canvas.height = H * dpr;
@@ -605,11 +665,12 @@ function createLantern(randomY = false) {
 
 function drawLantern(l) {
 
-  const pulse = .8 + Math.sin(time * 2 + l.phase) * .2;
+  const pulse =
+    .8 + Math.sin(time * 2 + l.phase) * .2;
+
   const glow = l.glow * pulse;
 
   ctx.save();
-
   ctx.translate(l.x, l.y);
 
   ctx.shadowColor = "#ffb45b";
@@ -650,9 +711,13 @@ function drawLantern(l) {
   ctx.fillStyle = "#fff0b5";
 
   ctx.beginPath();
-  ctx.arc(0, height * .2, 1.1, 0, Math.PI * 2);
-  ctx.fill();
 
+  ctx.arc(
+    0, height * .2, 1.1,
+    0, Math.PI * 2
+  );
+
+  ctx.fill();
   ctx.restore();
 
 }
@@ -663,26 +728,30 @@ function drawScene() {
 
   time += .012;
 
-  // Estrellas
+  // ESTRELLAS
 
   stars.forEach(s => {
 
     const alpha =
       .35 + (Math.sin(time * 2 + s.phase) + 1) * .3;
 
-    ctx.fillStyle = `rgba(255,235,223,${alpha})`;
+    ctx.fillStyle =
+      `rgba(255,235,223,${alpha})`;
 
     ctx.beginPath();
-    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+
+    ctx.arc(
+      s.x, s.y, s.size,
+      0, Math.PI * 2
+    );
+
     ctx.fill();
 
   });
 
-  // Horizonte
-
   const horizon = H * .67;
 
-  // Montañas lejanas
+  // MONTAÑAS LEJANAS
 
   ctx.fillStyle = "#241d3c";
 
@@ -701,7 +770,7 @@ function drawScene() {
 
   ctx.fill();
 
-  // Montañas cercanas
+  // MONTAÑAS CERCANAS
 
   ctx.fillStyle = "#17192f";
 
@@ -717,7 +786,7 @@ function drawScene() {
 
   ctx.fill();
 
-  // Agua
+  // AGUA
 
   const water = ctx.createLinearGradient(
     0, horizon, 0, H
@@ -728,9 +797,12 @@ function drawScene() {
   water.addColorStop(1, "#17182f");
 
   ctx.fillStyle = water;
-  ctx.fillRect(0, horizon, W, H - horizon);
 
-  // Reflejos del agua
+  ctx.fillRect(
+    0, horizon, W, H - horizon
+  );
+
+  // REFLEJOS
 
   for (let i = 0; i < 38; i++) {
 
@@ -744,16 +816,20 @@ function drawScene() {
 
   }
 
-  // Reflejos de los farolillos
+  // REFLEJO DE FAROLILLOS
 
   lanterns.forEach(l => {
 
     if (l.y < horizon) {
 
-      const distance = (horizon - l.y) / horizon;
-      const reflectionY = horizon + distance * 45 + 12;
+      const distance =
+        (horizon - l.y) / horizon;
 
-      ctx.fillStyle = `rgba(255,173,94,${.08 * l.glow})`;
+      const reflectionY =
+        horizon + distance * 45 + 12;
+
+      ctx.fillStyle =
+        `rgba(255,173,94,${.08 * l.glow})`;
 
       ctx.fillRect(
         l.x - l.size,
@@ -766,11 +842,12 @@ function drawScene() {
 
   });
 
-  // Farolillos ascendiendo
+  // FAROLILLOS ASCENDIENDO
 
   lanterns.forEach(l => {
 
     l.y -= l.speed;
+
     l.x += Math.sin(time + l.phase) * .22;
 
     drawLantern(l);
@@ -781,10 +858,12 @@ function drawScene() {
 
   });
 
-  // Barca
+  // BARQUITA
 
   const boatX = W / 2;
-  const boatY = horizon + 25 + Math.sin(time * 1.2) * 2;
+
+  const boatY =
+    horizon + 25 + Math.sin(time * 1.2) * 2;
 
   ctx.save();
 
@@ -801,12 +880,17 @@ function drawScene() {
 
   ctx.fill();
 
-  // Persona en la barca
+  // PERSONA EN LA BARCA
 
   ctx.fillStyle = "#10121f";
 
   ctx.beginPath();
-  ctx.arc(-2, -12, 5, 0, Math.PI * 2);
+
+  ctx.arc(
+    -2, -12, 5,
+    0, Math.PI * 2
+  );
+
   ctx.fill();
 
   ctx.beginPath();
@@ -826,7 +910,7 @@ function drawScene() {
 
 
 /* =================================
-   NAVEGACIÓN ENTRE ESCENAS
+   NAVEGACIÓN
 ================================= */
 
 function openSurprise() {
@@ -845,9 +929,17 @@ function openSurprise() {
 
 }
 
+
+/* =================================
+   ESCRITURA PROGRESIVA
+================================= */
+
+let letterAnimated = false;
+
 function openLetter() {
 
-  const letter = document.getElementById("letterScene");
+  const letter =
+    document.getElementById("letterScene");
 
   letter.classList.add("show");
 
@@ -857,13 +949,65 @@ function openLetter() {
       behavior: "smooth"
     });
 
-  }, 200);
+    if (!letterAnimated) {
+
+      letterAnimated = true;
+
+      const body =
+        document.getElementById("letterBody");
+
+      const walker = document.createTreeWalker(
+        body,
+        NodeFilter.SHOW_TEXT
+      );
+
+      const nodes = [];
+
+      while (walker.nextNode()) {
+        nodes.push(walker.currentNode);
+      }
+
+      let index = 0;
+
+      nodes.forEach(node => {
+
+        const fragment =
+          document.createDocumentFragment();
+
+        for (const character of node.textContent) {
+
+          const span =
+            document.createElement("span");
+
+          span.className = "typed-char";
+
+          span.textContent = character;
+
+          span.style.animationDelay =
+            (index * 0.008) + "s";
+
+          fragment.appendChild(span);
+
+          index++;
+
+        }
+
+        node.parentNode.replaceChild(
+          fragment,
+          node
+        );
+
+      });
+
+    }
+
+  }, 500);
 
 }
 
 
 /* =================================
-   INICIAR ANIMACIÓN
+   INICIAR
 ================================= */
 
 window.addEventListener("resize", resize);
