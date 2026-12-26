@@ -24,7 +24,30 @@ body {
   overflow-x: hidden;
 }
 
-/* ESCENA 1 */
+button {
+  font-family: inherit;
+}
+
+/* BOTONES */
+
+.main-button {
+  border: 1px solid #eac49b;
+  background: linear-gradient(135deg, #a34e69, #70415d);
+  color: white;
+  border-radius: 30px;
+  padding: 14px 27px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 0 20px #d18ba455;
+}
+
+.main-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 25px #e9b4d0aa;
+}
+
+/* ESCENA INICIAL */
 
 #scene1 {
   position: relative;
@@ -33,9 +56,9 @@ body {
   overflow: hidden;
   background: linear-gradient(
     to bottom,
-    #090b20 0%,
+    #090b20,
     #202044 55%,
-    #49334f 100%
+    #49334f
   );
 }
 
@@ -68,29 +91,12 @@ body {
   color: #f4dfe9;
 }
 
-.main-button {
-  border: 1px solid #eac49b;
-  background: linear-gradient(135deg, #a34e69, #70415d);
-  color: white;
-  border-radius: 30px;
-  padding: 14px 27px;
-  font-size: 15px;
-  cursor: pointer;
-  transition: .3s;
-  box-shadow: 0 0 20px #d18ba455;
-}
+/* INTRODUCCIÓN */
 
-.main-button:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 25px #e9b4d0aa;
-}
-
-/* ESCENA 2 */
-
-#next {
-  min-height: 100vh;
-  padding: 100px 25px;
+#intro {
   display: none;
+  min-height: 100vh;
+  padding: 50px 25px;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -99,16 +105,16 @@ body {
     linear-gradient(135deg, #17132b, #30213d, #17132b);
 }
 
-#next.show {
+#intro.show {
   display: flex;
-  animation: fadeIn 1.5s ease;
+  animation: fadeIn 2s ease;
 }
 
-.second-content {
+.intro-content {
   max-width: 700px;
 }
 
-.second-content h2 {
+.intro-content h2 {
   font-size: clamp(32px, 6vw, 55px);
   color: #f5d7e6;
   font-weight: normal;
@@ -116,14 +122,125 @@ body {
   text-shadow: 0 0 20px #e8a8ca66;
 }
 
-.second-content p {
+.intro-content p {
   font-size: clamp(17px, 2.5vw, 21px);
   line-height: 1.9;
   color: #f4e7ee;
-  margin-bottom: 35px;
 }
 
-/* ESCENA 3 - CARTA */
+/* PELÍCULA DE FOTOGRAFÍAS */
+
+#movie {
+  display: none;
+  position: relative;
+  min-height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #090713;
+  align-items: center;
+  justify-content: center;
+}
+
+#movie.show {
+  display: flex;
+  animation: fadeIn 1.5s ease;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.4s ease, visibility 1.4s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #090713;
+  transform: scale(1);
+  transition: transform 7s linear;
+}
+
+.slide.active img {
+  transform: scale(1.10);
+}
+
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.85),
+    rgba(0,0,0,.05) 65%,
+    rgba(0,0,0,.15)
+  );
+  z-index: 1;
+}
+
+.slide-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 12%;
+  width: 90%;
+  max-width: 850px;
+  text-align: center;
+  padding: 20px;
+  color: #fff4ee;
+  text-shadow: 0 2px 15px #000;
+  animation: captionIn 1.5s ease;
+}
+
+.slide-caption h2 {
+  font-size: clamp(25px, 5vw, 43px);
+  font-weight: normal;
+  margin-bottom: 14px;
+}
+
+.slide-caption p {
+  font-size: clamp(15px, 2.5vw, 20px);
+  line-height: 1.7;
+}
+
+.movie-counter {
+  position: absolute;
+  z-index: 3;
+  top: 25px;
+  right: 25px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.progress-track {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: #ffffff30;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: #e9c19e;
+}
+
+/* CARTA */
 
 #letterScene {
   display: none;
@@ -155,22 +272,19 @@ body {
     inset 0 0 30px #a47a3b33;
 }
 
-.letter::before {
-  content: "✦";
-  position: absolute;
-  top: 17px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #a77c3d;
-  font-size: 24px;
-}
-
 .letter-title {
   text-align: center;
   font-size: clamp(25px, 4vw, 34px);
   font-weight: normal;
   color: #704b37;
   margin: 15px 0 30px;
+}
+
+.ornament {
+  text-align: center;
+  color: #ae8247;
+  font-size: 24px;
+  margin: 25px 0;
 }
 
 .letter-body {
@@ -191,15 +305,6 @@ body {
   font-style: italic;
 }
 
-.ornament {
-  text-align: center;
-  color: #ae8247;
-  font-size: 24px;
-  margin: 25px 0;
-}
-
-/* SELLO */
-
 .wax-seal {
   width: 85px;
   height: 85px;
@@ -210,8 +315,7 @@ body {
   justify-content: center;
   font-size: 38px;
   color: #f7d9c9;
-  background:
-    radial-gradient(circle at 35% 30%, #d66c69, #8b202d 70%);
+  background: radial-gradient(circle at 35% 30%, #d66c69, #8b202d 70%);
   box-shadow:
     0 5px 12px #0004,
     inset 0 3px 8px #ffffff44,
@@ -225,36 +329,18 @@ body {
   animation: sealAppear 1.2s ease forwards;
 }
 
-/* ESCRITURA */
-
 .letter-body span {
   opacity: 0;
   animation: letterWrite .01s forwards;
 }
 
-@keyframes letterWrite {
-  to { opacity: 1; }
-}
-
-@keyframes sealAppear {
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* REPRODUCTOR */
+/* MÚSICA */
 
 #musicBox {
   position: fixed;
   z-index: 20;
-  bottom: 18px;
-  right: 15px;
+  bottom: 15px;
+  right: 12px;
   width: 220px;
   padding: 12px;
   border: 1px solid #d7b58b;
@@ -316,7 +402,42 @@ body {
   height: 200px;
 }
 
+/* ANIMACIONES */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes letterWrite {
+  to { opacity: 1; }
+}
+
+@keyframes sealAppear {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* MÓVILES */
+
 @media(max-width: 500px) {
+  .scene-content {
+    bottom: 17%;
+  }
+
   #musicBox {
     width: 190px;
     bottom: 10px;
@@ -329,12 +450,12 @@ body {
     height: 165px;
   }
 
-  .scene-content {
-    bottom: 17%;
-  }
-
   .letter {
     padding: 35px 23px;
+  }
+
+  .slide-caption {
+    bottom: 15%;
   }
 }
 </style>
@@ -342,14 +463,14 @@ body {
 
 <body>
 
-<!-- REPRODUCTOR DE MÚSICA -->
+<!-- REPRODUCTOR -->
 
 <div id="musicBox">
   <div class="music-info">
     <span>♫</span>
     <div>
-      <strong>Es Por Ti</strong>
-      <small>Juanes · Nuestra canción</small>
+      <strong>Eres</strong>
+      <small>Café Tacvba · Nuestra canción</small>
     </div>
   </div>
 
@@ -361,7 +482,7 @@ body {
 </div>
 
 
-<!-- PRIMERA ESCENA -->
+<!-- ESCENA 1 -->
 
 <section id="scene1">
   <canvas id="sky"></canvas>
@@ -370,33 +491,107 @@ body {
     <h1>Una noche para recordar ✨</h1>
     <p>Hay encuentros que hacen más bonito el universo.</p>
 
-    <button class="main-button" onclick="openSurprise()">
-      Inicia la aventura ✨
+    <button class="main-button" onclick="startStory()">
+      Comenzar nuestra historia ❤️
     </button>
   </div>
 </section>
 
 
-<!-- SEGUNDA ESCENA -->
+<!-- INTRODUCCIÓN -->
 
-<section id="next">
-  <div class="second-content">
+<section id="intro">
+  <div class="intro-content">
     <h2>Mi persona favorita ❤️</h2>
 
     <p>
-      Si pudiera pedir un deseo esta noche, pediría seguir
-      compartiendo momentos contigo. Porque entre tantas luces
-      en el cielo, mi lugar favorito siempre será a tu lado.
+      Entre tantas personas, tantos lugares y tantos caminos,
+      la vida me regaló la oportunidad de coincidir contigo.
+      Y hoy quiero mostrarte un poquito de lo especial que
+      eres para mí.
     </p>
-
-    <button class="main-button" onclick="openLetter()">
-      Hay algo más que quiero contarte ✨
-    </button>
   </div>
 </section>
 
 
-<!-- TERCERA ESCENA: CARTA -->
+<!-- PELÍCULA DE FOTOGRAFÍAS -->
+
+<section id="movie">
+
+  <div class="movie-counter" id="counter">01 / 08</div>
+
+  <div class="slide active">
+    <img src="fotos/foto1.jpg" alt="Nuestro recuerdo 1">
+    <div class="slide-caption">
+      <h2>Todo comenzó con una casualidad...</h2>
+      <p>Y sin darme cuenta, empezaste a convertirte en alguien especial.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="fotos/foto2.jpg" alt="Nuestro recuerdo 2">
+    <div class="slide-caption">
+      <h2>Hay momentos que se quedan</h2>
+      <p>Pequeños instantes que terminan significando muchísimo.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="fotos/foto3.jpg" alt="Nuestro recuerdo 3">
+    <div class="slide-caption">
+      <h2>Tu sonrisa</h2>
+      <p>Una de esas cosas sencillas que pueden mejorar cualquier día.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="fotos/foto4.jpg" alt="Nuestro recuerdo 4">
+    <div class="slide-caption">
+      <h2>Contigo, lo cotidiano es diferente</h2>
+      <p>Porque no siempre se necesita algo extraordinario para ser feliz.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="fotos/foto5.jpg" alt="Nuestro recuerdo 5">
+    <div class="slide-caption">
+      <h2>Quiero más recuerdos así</h2>
+      <p>Más risas, más aventuras y más momentos que sean nuestros.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="fotos/foto6.jpg" alt="Nuestro recuerdo 6">
+    <div class="slide-caption">
+      <h2>Gracias por coincidir conmigo</h2>
+      <p>De todos los caminos posibles, qué bonito fue encontrarnos.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="fotos/foto7.jpg" alt="Nuestro recuerdo 7">
+    <div class="slide-caption">
+      <h2>Esto apenas comienza</h2>
+      <p>Y todavía quedan muchísimas historias por vivir juntos.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="fotos/foto8.jpg" alt="Nuestro recuerdo 8">
+    <div class="slide-caption">
+      <h2>Mi lugar favorito ❤️</h2>
+      <p>Siempre será donde pueda compartir un momento contigo.</p>
+    </div>
+  </div>
+
+  <div class="progress-track">
+    <div id="progressBar"></div>
+  </div>
+
+</section>
+
+
+<!-- CARTA -->
 
 <section id="letterScene">
   <div class="letter">
@@ -469,7 +664,7 @@ body {
 
 <script>
 
-/* ANIMACIÓN DEL CIELO */
+/* CIELO ANIMADO */
 
 const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
@@ -498,28 +693,9 @@ function resize() {
 window.addEventListener("resize", resize);
 resize();
 
-
-function createLantern() {
-  lanterns.push({
-    x: Math.random() * canvas.width,
-    y: canvas.height + 30,
-    size: Math.random() * 10 + 8,
-    speed: Math.random() * .5 + .3,
-    drift: Math.random() * .5 - .25
-  });
-}
-
-for (let i = 0; i < 12; i++) {
-  createLantern();
-  lanterns[i].y = Math.random() * canvas.height;
-}
-
-
 function drawLantern(lantern) {
   ctx.save();
-
   ctx.globalAlpha = .8;
-
   ctx.fillStyle = "#ffb878";
   ctx.shadowBlur = 20;
   ctx.shadowColor = "#ff9e58";
@@ -537,18 +713,8 @@ function drawLantern(lantern) {
 
   ctx.fill();
 
-  ctx.shadowBlur = 0;
-  ctx.strokeStyle = "#f7c28b";
-  ctx.lineWidth = 1;
-
-  ctx.beginPath();
-  ctx.moveTo(lantern.x, lantern.y + lantern.size);
-  ctx.lineTo(lantern.x, lantern.y + lantern.size + 7);
-  ctx.stroke();
-
   ctx.restore();
 }
-
 
 function drawScene() {
   const w = canvas.width;
@@ -556,35 +722,27 @@ function drawScene() {
 
   ctx.clearRect(0, 0, w, h);
 
-  // Estrellas
-
   stars.forEach(star => {
     star.alpha += star.speed;
-
     const opacity = (Math.sin(star.alpha) + 1) / 2;
 
     ctx.fillStyle = `rgba(255,255,255,${opacity})`;
-
     ctx.beginPath();
     ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
     ctx.fill();
   });
 
   // Luna
-
   ctx.save();
   ctx.shadowBlur = 35;
   ctx.shadowColor = "#fff2c6";
   ctx.fillStyle = "#fff1d0";
-
   ctx.beginPath();
   ctx.arc(w * .78, h * .19, 32, 0, Math.PI * 2);
   ctx.fill();
-
   ctx.restore();
 
-  // Montañas del fondo
-
+  // Montañas
   ctx.fillStyle = "#24233e";
   ctx.beginPath();
   ctx.moveTo(0, h * .65);
@@ -597,8 +755,6 @@ function drawScene() {
   ctx.lineTo(0, h);
   ctx.closePath();
   ctx.fill();
-
-  // Montañas delanteras
 
   ctx.fillStyle = "#171b32";
   ctx.beginPath();
@@ -613,18 +769,16 @@ function drawScene() {
   ctx.fill();
 
   // Lago
-
   ctx.fillStyle = "#17263b";
   ctx.fillRect(0, h * .76, w, h * .24);
 
   // Reflejo de luna
-
   ctx.save();
   ctx.globalAlpha = .2;
 
   for (let i = 0; i < 9; i++) {
     const y = h * .79 + i * 9;
-    const width = 40 + Math.random() * 70;
+    const width = 40 + (i * 13);
 
     ctx.fillStyle = "#ffe7bd";
     ctx.fillRect(w * .78 - width / 2, y, width, 1.5);
@@ -633,14 +787,12 @@ function drawScene() {
   ctx.restore();
 
   // Barquita
-
   boatTime += .02;
 
   const boatX = w * .35;
   const boatY = h * .83 + Math.sin(boatTime) * 3;
 
   ctx.fillStyle = "#090e1d";
-
   ctx.beginPath();
   ctx.moveTo(boatX - 35, boatY);
   ctx.lineTo(boatX + 35, boatY);
@@ -649,10 +801,6 @@ function drawScene() {
   ctx.closePath();
   ctx.fill();
 
-  // Persona en la barca
-
-  ctx.fillStyle = "#080c19";
-
   ctx.beginPath();
   ctx.arc(boatX, boatY - 12, 5, 0, Math.PI * 2);
   ctx.fill();
@@ -660,21 +808,23 @@ function drawScene() {
   ctx.fillRect(boatX - 4, boatY - 8, 8, 12);
 
   // Farolillos
+  if (lanterns.length < 14 && Math.random() < .025) {
+    lanterns.push({
+      x: Math.random() * w,
+      y: h + 20,
+      size: Math.random() * 10 + 8,
+      speed: Math.random() * .5 + .3,
+      drift: Math.random() * .5 - .25
+    });
+  }
 
   lanterns.forEach((lantern, index) => {
     lantern.y -= lantern.speed;
     lantern.x += lantern.drift;
-
     drawLantern(lantern);
 
     if (lantern.y < -40) {
-      lanterns[index] = {
-        x: Math.random() * w,
-        y: h + 30,
-        size: Math.random() * 10 + 8,
-        speed: Math.random() * .5 + .3,
-        drift: Math.random() * .5 - .25
-      };
+      lanterns.splice(index, 1);
     }
   });
 
@@ -684,37 +834,103 @@ function drawScene() {
 drawScene();
 
 
-/* TRANSICIONES */
+/* HISTORIA AUTOMÁTICA */
 
-function openSurprise() {
+let movieTimer;
+let progressTimer;
+let currentSlide = 0;
+const slideDuration = 6500;
+
+const slides = document.querySelectorAll(".slide");
+const movieCounter = document.getElementById("counter");
+const progressBar = document.getElementById("progressBar");
+
+function startStory() {
   startMusic();
 
-  const next = document.getElementById("next");
-
-  next.classList.add("show");
+  document.getElementById("intro").classList.add("show");
 
   setTimeout(() => {
-    next.scrollIntoView({ behavior: "smooth" });
-  }, 200);
+    document.getElementById("intro").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 100);
+
+  setTimeout(() => {
+    startMovie();
+  }, 6000);
+}
+
+function startMovie() {
+  const movie = document.getElementById("movie");
+
+  movie.classList.add("show");
+
+  movie.scrollIntoView({
+    behavior: "smooth"
+  });
+
+  currentSlide = 0;
+  showSlide(currentSlide);
+}
+
+function showSlide(index) {
+  slides.forEach(slide => slide.classList.remove("active"));
+
+  slides[index].classList.add("active");
+
+  movieCounter.textContent =
+    String(index + 1).padStart(2, "0") +
+    " / " +
+    String(slides.length).padStart(2, "0");
+
+  progressBar.style.transition = "none";
+  progressBar.style.width = "0%";
+
+  requestAnimationFrame(() => {
+    progressBar.style.transition =
+      `width ${slideDuration}ms linear`;
+    progressBar.style.width = "100%";
+  });
+
+  clearTimeout(movieTimer);
+
+  movieTimer = setTimeout(() => {
+    if (index < slides.length - 1) {
+      currentSlide++;
+      showSlide(currentSlide);
+    } else {
+      finishMovie();
+    }
+  }, slideDuration);
+}
+
+function finishMovie() {
+  clearTimeout(movieTimer);
+
+  document.getElementById("letterScene").classList.add("show");
+
+  setTimeout(() => {
+    document.getElementById("letterScene").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 300);
+
+  startLetterWriting();
 }
 
 
+/* ESCRITURA DE LA CARTA */
+
 let letterOpened = false;
 
-function openLetter() {
-  const scene = document.getElementById("letterScene");
-
-  scene.classList.add("show");
-
-  setTimeout(() => {
-    scene.scrollIntoView({ behavior: "smooth" });
-  }, 200);
-
+function startLetterWriting() {
   if (letterOpened) return;
 
   letterOpened = true;
 
   const letterBody = document.getElementById("letterBody");
+
   const walker = document.createTreeWalker(
     letterBody,
     NodeFilter.SHOW_TEXT
@@ -745,15 +961,13 @@ function openLetter() {
     node.parentNode.replaceChild(fragment, node);
   });
 
-  const seal = document.getElementById("waxSeal");
-
   setTimeout(() => {
-    seal.classList.add("show");
+    document.getElementById("waxSeal").classList.add("show");
   }, index * 8 + 1000);
 }
 
 
-/* MÚSICA: JUANES - ES POR TI */
+/* MÚSICA: ERES - CAFÉ TACVBA */
 
 let musicPlayer;
 let musicReady = false;
@@ -764,7 +978,7 @@ function onYouTubeIframeAPIReady() {
   musicPlayer = new YT.Player("youtubePlayer", {
     width: "200",
     height: "200",
-    videoId: "-9l5t3MWss8",
+    videoId: "98Akpf1ph2o",
 
     playerVars: {
       autoplay: 0,
@@ -785,7 +999,6 @@ function onYouTubeIframeAPIReady() {
       onStateChange: function(event) {
         if (event.data === YT.PlayerState.PLAYING) {
           musicPlaying = true;
-
           document.getElementById("musicToggle").textContent =
             "❚❚ Pausar música";
         }
@@ -795,7 +1008,6 @@ function onYouTubeIframeAPIReady() {
           event.data === YT.PlayerState.ENDED
         ) {
           musicPlaying = false;
-
           document.getElementById("musicToggle").textContent =
             "▶ Reproducir música";
         }
@@ -804,14 +1016,12 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
-
 function startMusic() {
   musicRequested = true;
 
   if (!musicReady || !musicPlayer) {
     document.getElementById("musicToggle").textContent =
       "♫ Preparando música...";
-
     return;
   }
 
@@ -819,14 +1029,11 @@ function startMusic() {
   musicPlayer.playVideo();
 }
 
-
 function toggleMusic() {
   if (!musicReady || !musicPlayer) {
     musicRequested = true;
-
     document.getElementById("musicToggle").textContent =
       "♫ Preparando música...";
-
     return;
   }
 
@@ -838,13 +1045,10 @@ function toggleMusic() {
   }
 }
 
-
-// Cargar API de YouTube
+// Cargar YouTube
 
 const youtubeScript = document.createElement("script");
-
 youtubeScript.src = "https://www.youtube.com/iframe_api";
-
 document.head.appendChild(youtubeScript);
 
 </script>
