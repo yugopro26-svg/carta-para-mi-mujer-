@@ -1,735 +1,161 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Una aventura contigo ❤️</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: #100d20;
-  color: white;
-  font-family: Georgia, serif;
-  overflow-x: hidden;
-}
-
-button {
-  font-family: inherit;
-}
-
-.main-button {
-  border: 1px solid #eac49b;
-  background: linear-gradient(135deg, #a34e69, #70415d);
-  color: white;
-  border-radius: 30px;
-  padding: 15px 28px;
-  font-size: 15px;
-  cursor: pointer;
-  box-shadow: 0 0 20px #d18ba455;
-  transition: .4s;
-}
-
-.main-button:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 30px #e9b4d0aa;
-}
-
-/* INTRODUCCIÓN */
-
-#scene1 {
-  position: relative;
-  min-height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  background: linear-gradient(
-    to bottom,
-    #090b20,
-    #202044 55%,
-    #49334f
-  );
-}
-
-#sky {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.intro-content {
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(850px, 92%);
-  text-align: center;
-  padding: 20px;
-}
-
-.intro-small {
-  color: #e5c6db;
-  font-size: 14px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 30px;
-  opacity: 0;
-  animation: appear 2s ease forwards;
-}
-
-.intro-main {
-  font-size: clamp(27px, 5vw, 49px);
-  line-height: 1.5;
-  font-weight: normal;
-  color: #fff2f5;
-  text-shadow: 0 0 20px #ffffff44;
-  opacity: 0;
-  animation: appear 3s ease 1.5s forwards;
-}
-
-.intro-second {
-  font-size: clamp(27px, 5vw, 49px);
-  line-height: 1.5;
-  font-style: italic;
-  font-weight: normal;
-  color: #efb9d0;
-  margin-top: 15px;
-  text-shadow: 0 0 25px #e8a8ca66;
-  opacity: 0;
-  animation: appear 3s ease 4.5s forwards;
-}
-
-.start-wrapper {
-  margin-top: 45px;
-  opacity: 0;
-  animation: appear 2s ease 7.5s forwards;
-}
-
-.start-wrapper button {
-  animation: glow 2s ease-in-out infinite;
-}
-
-/* PELÍCULA */
-
-#movie {
-  display: none;
-  position: relative;
-  height: 100svh;
-  min-height: 550px;
-  overflow: hidden;
-  background: #090713;
-  align-items: center;
-  justify-content: center;
-}
-
-#movie.show {
-  display: flex;
-  animation: appear 1.5s ease;
-}
-
-.slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 1.5s ease, visibility 1.5s ease;
-}
-
-.slide.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.slide img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #090713;
-  transform: scale(1);
-  transition: transform 7s linear;
-}
-
-.slide.active img {
-  transform: scale(1.09);
-}
-
-.slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0,0,0,.88),
-    rgba(0,0,0,.04) 70%
-  );
-}
-
-.slide-caption {
-  position: absolute;
-  z-index: 2;
-  bottom: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 850px;
-  text-align: center;
-  color: #fff4ee;
-  text-shadow: 0 2px 15px #000;
-  animation: captionIn 1.5s ease;
-}
-
-.slide-caption h2 {
-  font-size: clamp(25px, 5vw, 43px);
-  font-weight: normal;
-  margin-bottom: 14px;
-}
-
-.slide-caption p {
-  font-size: clamp(15px, 2.5vw, 20px);
-  line-height: 1.7;
-}
-
-.movie-counter {
-  position: absolute;
-  z-index: 4;
-  top: 25px;
-  right: 25px;
-  color: white;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.progress-track {
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  width: 100%;
-  background: #ffffff30;
-}
-
-#progressBar {
-  height: 100%;
-  width: 0%;
-  background: #e9c19e;
-}
-
-/* VIDEO FINAL */
-
-#videoScene {
-  display: none;
-  min-height: 100vh;
-  padding: 55px 20px;
-  background:
-    radial-gradient(circle at center, #49324f, transparent 65%),
-    #100d20;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-#videoScene.show {
-  display: flex;
-  animation: appear 2s ease;
-}
-
-.video-content {
-  width: min(650px, 100%);
-}
-
-.video-content h2 {
-  color: #f4d8e7;
-  font-size: clamp(25px, 4vw, 38px);
-  font-weight: normal;
-  margin-bottom: 25px;
-}
-
-#ourVideo {
-  width: 100%;
-  max-width: 480px;
-  max-height: 65vh;
-  display: block;
-  margin: auto;
-  border: 2px solid #d7b58b;
-  border-radius: 14px;
-  background: #080713;
-  box-shadow: 0 10px 40px #0008;
-}
-
-.video-caption {
-  margin-top: 20px;
-  color: #e8cddd;
-  font-size: 15px;
-}
-
-/* MENSAJE FINAL */
-
-#finalScene {
-  display: none;
-  min-height: 100vh;
-  padding: 40px 20px;
-  background:
-    radial-gradient(circle at center, #49324f, transparent 60%),
-    linear-gradient(#100d20, #21152e);
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-#finalScene.show {
-  display: flex;
-  animation: appear 2s ease;
-}
-
-.final-content {
-  max-width: 800px;
-}
-
-.final-star {
-  font-size: 55px;
-  color: #f1c9a6;
-  margin-bottom: 30px;
-  animation: glow 2s infinite;
-}
-
-.final-content h2 {
-  color: #f5d7e6;
-  font-size: clamp(30px, 6vw, 56px);
-  line-height: 1.5;
-  font-weight: normal;
-  font-style: italic;
-  text-shadow: 0 0 25px #e8a8ca66;
-}
-
-.final-content p {
-  color: #ead7e3;
-  font-size: 17px;
-  margin-top: 25px;
-  line-height: 1.8;
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#100d20;color:white;font-family:Georgia,serif;overflow-x:hidden}
+button{font-family:inherit}
+.main-button{border:1px solid #eac49b;background:linear-gradient(135deg,#a34e69,#70415d);color:white;border-radius:30px;padding:15px 28px;font-size:15px;cursor:pointer;box-shadow:0 0 20px #d18ba455;transition:.4s}
+.main-button:hover{transform:scale(1.06);box-shadow:0 0 30px #e9b4d0aa}
+#scene1{position:relative;min-height:100vh;height:100svh;overflow:hidden;background:linear-gradient(to bottom,#090b20,#202044 55%,#49334f)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.intro-content{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);width:min(850px,92%);text-align:center;padding:20px}
+.intro-small{color:#e5c6db;font-size:14px;letter-spacing:3px;text-transform:uppercase;margin-bottom:30px;opacity:0;animation:appear 2s ease forwards}
+.intro-main{font-size:clamp(27px,5vw,49px);line-height:1.5;font-weight:normal;color:#fff2f5;text-shadow:0 0 20px #ffffff44;opacity:0;animation:appear 3s ease 1.5s forwards}
+.intro-second{font-size:clamp(27px,5vw,49px);line-height:1.5;font-style:italic;font-weight:normal;color:#efb9d0;margin-top:15px;text-shadow:0 0 25px #e8a8ca66;opacity:0;animation:appear 3s ease 4.5s forwards}
+.start-wrapper{margin-top:45px;opacity:0;animation:appear 2s ease 7.5s forwards}
+.start-wrapper button{animation:glow 2s ease-in-out infinite}
+#movie{display:none;position:relative;height:100svh;min-height:550px;overflow:hidden;background:#090713;align-items:center;justify-content:center}
+#movie.show{display:flex;animation:appear 1.5s ease}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.5s ease,visibility 1.5s ease}
+.slide.active{opacity:1;visibility:visible}
+.slide img{position:absolute;width:100%;height:100%;object-fit:contain;background:#090713;transform:scale(1);transition:transform 7s linear}
+.slide.active img{transform:scale(1.09)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.04) 70%)}
+.slide-caption{position:absolute;z-index:2;bottom:12%;left:50%;transform:translateX(-50%);width:90%;max-width:850px;text-align:center;color:#fff4ee;text-shadow:0 2px 15px #000;animation:captionIn 1.5s ease}
+.slide-caption h2{font-size:clamp(25px,5vw,43px);font-weight:normal;margin-bottom:14px}
+.slide-caption p{font-size:clamp(15px,2.5vw,20px);line-height:1.7}
+.movie-counter{position:absolute;z-index:4;top:25px;right:25px;color:white;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px}
+.progress-track{position:absolute;z-index:5;left:0;bottom:0;height:3px;width:100%;background:#ffffff30}
+#progressBar{height:100%;width:0%;background:#e9c19e}
 /* CARTA */
-
-#letterScene {
-  display: none;
-  min-height: 100vh;
-  padding: 65px 18px;
-  background:
-    radial-gradient(circle at top, #65475e, transparent 50%),
-    linear-gradient(135deg, #171329, #35243b, #171329);
-  justify-content: center;
-  align-items: center;
-}
-
-#letterScene.show {
-  display: flex;
-  animation: appear 1.5s ease;
-}
-
-.letter {
-  position: relative;
-  width: min(750px, 100%);
-  padding: clamp(30px, 6vw, 65px);
-  color: #49352d;
-  background:
-    radial-gradient(ellipse at top left, #fff9e8, transparent 55%),
-    linear-gradient(135deg, #f5e7c9, #ead5ae);
-  border: 8px double #b58a50;
-  box-shadow:
-    0 15px 50px #0008,
-    inset 0 0 30px #a47a3b33;
-}
-
-.letter-title {
-  text-align: center;
-  font-size: clamp(25px, 4vw, 34px);
-  font-weight: normal;
-  color: #704b37;
-  margin: 15px 0 30px;
-}
-
-.ornament {
-  text-align: center;
-  color: #ae8247;
-  font-size: 24px;
-  margin: 25px 0;
-}
-
-.letter-body {
-  font-size: clamp(15px, 2vw, 18px);
-  line-height: 2;
-  text-align: justify;
-}
-
-.letter-body p {
-  margin-bottom: 20px;
-}
-
-.letter-signature {
-  text-align: right;
-  font-size: 20px;
-  color: #8b4a51;
-  margin-top: 35px;
-  font-style: italic;
-}
-
-.wax-seal {
-  width: 85px;
-  height: 85px;
-  margin: 35px auto 0;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 38px;
-  color: #f7d9c9;
-  background: radial-gradient(circle at 35% 30%, #d66c69, #8b202d 70%);
-  box-shadow:
-    0 5px 12px #0004,
-    inset 0 3px 8px #ffffff44,
-    inset 0 -5px 8px #4c071b66;
-  border: 3px solid #a74345;
-  opacity: 0;
-  transform: scale(.5) rotate(-20deg);
-}
-
-.wax-seal.show {
-  animation: sealAppear 1.2s ease forwards;
-}
-
-.letter-body span {
-  opacity: 0;
-  animation: letterWrite .01s forwards;
-}
-
-/* MÚSICA OCULTA */
-
-#youtubePlayer {
-  position: fixed;
-  left: -10000px;
-  top: 0;
-  width: 200px;
-  height: 200px;
-  overflow: hidden;
-}
-
-/* ANIMACIONES */
-
-@keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes captionIn {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 25px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-@keyframes glow {
-  0%, 100% {
-    box-shadow: 0 0 12px #e9b4d066;
-  }
-  50% {
-    box-shadow: 0 0 30px #e9b4d0cc;
-  }
-}
-
-@keyframes letterWrite {
-  to { opacity: 1; }
-}
-
-@keyframes sealAppear {
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0);
-  }
-}
-
-@media(max-width: 500px) {
-  .intro-content {
-    top: 45%;
-  }
-
-  .slide-caption {
-    bottom: 14%;
-  }
-
-  .letter {
-    padding: 35px 23px;
-  }
-}
+#letterScene{display:none;min-height:100vh;padding:65px 18px;background:radial-gradient(circle at top,#65475e,transparent 50%),linear-gradient(135deg,#171329,#35243b,#171329);justify-content:center;align-items:center}
+#letterScene.show{display:flex;animation:appear 1.5s ease}
+.letter{position:relative;width:min(750px,100%);padding:clamp(30px,6vw,65px);color:#49352d;background:radial-gradient(ellipse at top left,#fff9e8,transparent 55%),linear-gradient(135deg,#f5e7c9,#ead5ae);border:8px double #b58a50;box-shadow:0 15px 50px #0008,inset 0 0 30px #a47a3b33}
+.letter-title{text-align:center;font-size:clamp(25px,4vw,34px);font-weight:normal;color:#704b37;margin:15px 0 30px}
+.ornament{text-align:center;color:#ae8247;font-size:24px;margin:25px 0}
+.letter-body{font-size:clamp(15px,2vw,18px);line-height:2;text-align:justify}
+.letter-body p{margin-bottom:20px}
+.letter-signature{text-align:right;font-size:20px;color:#8b4a51;margin-top:35px;font-style:italic}
+.wax-seal{width:85px;height:85px;margin:35px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;color:#f7d9c9;background:radial-gradient(circle at 35% 30%,#d66c69,#8b202d 70%);box-shadow:0 5px 12px #0004,inset 0 3px 8px #ffffff44,inset 0 -5px 8px #4c071b66;border:3px solid #a74345;opacity:0;transform:scale(.5) rotate(-20deg)}
+.wax-seal.show{animation:sealAppear 1.2s ease forwards}
+.letter-body span{opacity:0;animation:letterWrite .01s forwards}
+.letter-next{text-align:center;margin-top:28px;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.letter-next.show{opacity:1;pointer-events:auto}
+/* VIDEO */
+#videoScene{display:none;min-height:100vh;padding:55px 20px;background:radial-gradient(circle at center,#49324f,transparent 65%),#100d20;align-items:center;justify-content:center;text-align:center}
+#videoScene.show{display:flex;animation:appear 2s ease}
+.video-content{width:min(650px,100%)}
+.video-content h2{color:#f4d8e7;font-size:clamp(25px,4vw,38px);font-weight:normal;margin-bottom:25px}
+#ourVideo{width:100%;max-width:480px;max-height:65vh;display:block;margin:auto;border:2px solid #d7b58b;border-radius:14px;background:#080713;box-shadow:0 10px 40px #0008}
+.video-caption{margin-top:20px;color:#e8cddd;font-size:15px}
+.video-play-overlay{display:none;margin:18px auto 0}
+.video-play-overlay.show{display:inline-block}
+/* FINAL OSCURO + LÁMPARA */
+#finalScene{display:none;position:relative;min-height:100vh;height:100svh;overflow:hidden;padding:30px 20px;background:#05040b;align-items:center;justify-content:center;text-align:center}
+#finalScene.show{display:flex;animation:darkIn 3s ease forwards}
+.final-content{position:relative;z-index:2;max-width:800px;opacity:0;transition:opacity 2s ease}
+.final-content.revealed{opacity:1}
+.final-lamp{position:relative;z-index:3;border:0;background:transparent;color:#ffdca4;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:15px;filter:drop-shadow(0 0 18px #ffbd6a);animation:lampFloat 3s ease-in-out infinite}
+.lamp-icon{font-size:clamp(65px,12vw,105px);line-height:1}
+.lamp-hint{font-size:15px;color:#f3d9c1;letter-spacing:1px}
+.final-content h2{color:#f5d7e6;font-size:clamp(30px,6vw,56px);line-height:1.5;font-weight:normal;font-style:italic;text-shadow:0 0 25px #e8a8ca66}
+.final-content p{color:#ead7e3;font-size:17px;margin-top:25px;line-height:1.8}
+#youtubePlayer{position:fixed;left:-10000px;top:0;width:200px;height:200px;overflow:hidden}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes captionIn{from{opacity:0;transform:translate(-50%,25px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 12px #e9b4d066}50%{box-shadow:0 0 30px #e9b4d0cc}}
+@keyframes letterWrite{to{opacity:1}}
+@keyframes sealAppear{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes darkIn{from{opacity:0}to{opacity:1}}
+@keyframes lampFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(max-width:500px){.intro-content{top:45%}.slide-caption{bottom:14%}.letter{padding:35px 23px}}
 </style>
 </head>
-
 <body>
 
-<!-- REPRODUCTOR INVISIBLE -->
 <div id="youtubePlayer"></div>
 
-<!-- PRIMERA ESCENA -->
 <section id="scene1">
-
   <canvas id="sky"></canvas>
-
   <div class="intro-content">
-
-    <div class="intro-small">
-      Una pequeña historia para ti...
-    </div>
-
-    <h1 class="intro-main">
-      Siempre había querido vivir una aventura junto a alguien...
-    </h1>
-
-    <h2 class="intro-second">
-      Y ese alguien eres tú. ❤️
-    </h2>
-
+    <div class="intro-small">Una pequeña historia para ti...</div>
+    <h1 class="intro-main">Siempre había querido vivir una aventura junto a alguien...</h1>
+    <h2 class="intro-second">Y ese alguien eres tú. ❤️</h2>
     <div class="start-wrapper">
-      <button class="main-button" onclick="startStory()">
-        Comienza la aventura ✨
-      </button>
+      <button class="main-button" onclick="startStory()">Comienza la aventura ✨</button>
     </div>
-
   </div>
 </section>
 
-
-<!-- PELÍCULA DE FOTOGRAFÍAS -->
 <section id="movie">
-
-  <div class="movie-counter" id="counter">01 / 08</div>
-
-  <div class="slide active">
-    <img src="fotos/foto1.jpg" alt="Nuestro recuerdo 1">
-    <div class="slide-caption">
-      <h2>Todo comenzó con una casualidad...</h2>
-      <p>Y sin darme cuenta, empezaste a convertirte en alguien especial.</p>
-    </div>
-  </div>
-
-  <div class="slide">
-    <img src="fotos/foto2.jpg" alt="Nuestro recuerdo 2">
-    <div class="slide-caption">
-      <h2>Hay momentos que se quedan</h2>
-      <p>Pequeños instantes que terminan significando muchísimo.</p>
-    </div>
-  </div>
-
-  <div class="slide">
-    <img src="fotos/foto3.jpg" alt="Nuestro recuerdo 3">
-    <div class="slide-caption">
-      <h2>Tu sonrisa</h2>
-      <p>Una de esas cosas sencillas que pueden mejorar cualquier día.</p>
-    </div>
-  </div>
-
-  <div class="slide">
-    <img src="fotos/foto4.jpg" alt="Nuestro recuerdo 4">
-    <div class="slide-caption">
-      <h2>Contigo, lo cotidiano es diferente</h2>
-      <p>Porque no siempre se necesita algo extraordinario para ser feliz.</p>
-    </div>
-  </div>
-
-  <div class="slide">
-    <img src="fotos/foto5.jpg" alt="Nuestro recuerdo 5">
-    <div class="slide-caption">
-      <h2>Quiero más recuerdos así</h2>
-      <p>Más risas, más aventuras y más momentos que sean nuestros.</p>
-    </div>
-  </div>
-
-  <div class="slide">
-    <img src="fotos/foto6.jpg" alt="Nuestro recuerdo 6">
-    <div class="slide-caption">
-      <h2>Gracias por coincidir conmigo</h2>
-      <p>De todos los caminos posibles, qué bonito fue encontrarnos.</p>
-    </div>
-  </div>
-
-  <div class="slide">
-    <img src="fotos/foto7.jpg" alt="Nuestro recuerdo 7">
-    <div class="slide-caption">
-      <h2>Esto apenas comienza</h2>
-      <p>Y todavía quedan muchísimas historias por vivir juntos.</p>
-    </div>
-  </div>
-
-  <div class="slide">
-    <img src="fotos/foto8.jpg" alt="Nuestro recuerdo 8">
-    <div class="slide-caption">
-      <h2>Mi lugar favorito ❤️</h2>
-      <p>Siempre será donde pueda compartir un momento contigo.</p>
-    </div>
-  </div>
-
-  <div class="progress-track">
-    <div id="progressBar"></div>
-  </div>
-
+  <div class="movie-counter" id="counter">01 / 04</div>
+<div class="slide active"><img src="fotos/foto1.jpeg" alt="Nuestro recuerdo 1"><div class="slide-caption"><h2>Todo comenzó con una casualidad...</h2><p>Y sin darme cuenta, empezaste a convertirte en alguien especial.</p></div></div>
+<div class="slide"><img src="fotos/foto2.jpeg" alt="Nuestro recuerdo 2"><div class="slide-caption"><h2>Hay momentos que se quedan</h2><p>Pequeños instantes que terminan significando muchísimo.</p></div></div>
+<div class="slide"><img src="fotos/foto3.jpeg" alt="Nuestro recuerdo 3"><div class="slide-caption"><h2>Tu sonrisa</h2><p>Una de esas cosas sencillas que pueden mejorar cualquier día.</p></div></div>
+<div class="slide"><img src="fotos/foto4.jpeg" alt="Nuestro recuerdo 4"><div class="slide-caption"><h2>Mi lugar favorito ❤️</h2><p>Qué bonito es tener recuerdos contigo y saber que todavía nos esperan muchos más.</p></div></div>
+  <div class="progress-track"><div id="progressBar"></div></div>
 </section>
 
+<!-- LA CARTA APARECE ANTES DEL VIDEO -->
+<section id="letterScene">
+  <div class="letter">
+    <h2 class="letter-title">Una carta para ti</h2>
+    <div class="ornament">❦ ✧ ❦</div>
+    <div class="letter-body" id="letterBody">
+      <p>A ti, que te convertiste en una bonita casualidad...</p>
+      <p>A veces pienso en lo curioso que es el universo. Entre tantos caminos posibles, tantas personas y tantos instantes que pudieron ser diferentes, terminamos coincidiendo.</p>
+      <p>Heráclito decía que todo fluye y que nada permanece exactamente igual. Quizá tenía razón: el tiempo cambia las cosas, transforma los momentos y nos transforma también a nosotros. Pero hay encuentros que, aunque ocurran en un instante, dejan algo bonito que permanece en nuestra memoria.</p>
+      <p>Aristóteles hablaba de la amistad como una forma de querer el bien del otro. Y me gusta pensar que el cariño también tiene algo de eso: desear que alguien sea feliz, acompañarlo en sus días buenos y hacerle sentir que no está solo en los difíciles.</p>
+      <p>No sé si las cosas suceden por destino, por azar o por una combinación de circunstancias que nunca llegaremos a comprender del todo. Tal vez esa sea precisamente la parte bonita: no tener todas las respuestas y aun así querer descubrir lo que viene.</p>
+      <p>No puedo prometer que todos los días serán perfectos, pero sí que quiero seguir construyendo recuerdos contigo, aprender de cada momento y encontrar motivos para sonreír a tu lado.</p>
+      <p>Porque, entre tantas casualidades de este universo, qué bonito ha sido coincidir contigo.</p>
+    </div>
+    <div class="letter-signature">Tu persona favorita ❤️</div>
+    <div class="wax-seal" id="waxSeal">♥</div>
+    <div class="letter-next" id="letterNext">
+      <button class="main-button" onclick="startVideo()">Continuemos nuestra aventura ✨</button>
+    </div>
+  </div>
+</section>
 
-<!-- VIDEO DE USTEDES -->
 <section id="videoScene">
-
   <div class="video-content">
-
     <h2>Y esta aventura todavía tiene mucho por delante... ❤️</h2>
-
-    <video
-      id="ourVideo"
-      playsinline
-      muted
-      preload="auto"
-    >
+    <video id="ourVideo" playsinline preload="auto">
       <source src="fotos/nuestro-video.mp4" type="video/mp4">
       Tu navegador no puede reproducir este video.
     </video>
-
-    <p class="video-caption">
-      Un pequeño recuerdo de nosotros...
-    </p>
-
+    <p class="video-caption">Un pequeño recuerdo de nosotros...</p>
+    <button id="videoPlayButton" class="main-button video-play-overlay" onclick="playOurVideo()">Reproducir nuestro video ❤️</button>
   </div>
-
 </section>
 
-
-<!-- MENSAJE FINAL -->
 <section id="finalScene">
-
-  <div class="final-content">
-
-    <div class="final-star">✧</div>
-
-    <h2>
-      Por muchas más aventuras juntos... ❤️
-    </h2>
-
-    <p>
-      Y por todos esos momentos que todavía nos quedan por vivir.
-    </p>
-
-    <button class="main-button" onclick="showLetter()">
-      Hay algo más que quiero contarte ✨
-    </button>
-
+  <button id="finalLamp" class="final-lamp" onclick="revealFinalMessage()" aria-label="Presiona la lámpara">
+    <span class="lamp-icon">🏮</span>
+    <span class="lamp-hint">Presiona la luz ✨</span>
+  </button>
+  <div id="finalContent" class="final-content">
+    <h2>Por muchas más aventuras juntos... ❤️</h2>
+    <p>Y por todos esos momentos que todavía nos quedan por vivir.</p>
   </div>
-
 </section>
-
-
-<!-- CARTA -->
-<section id="letterScene">
-
-  <div class="letter">
-
-    <h2 class="letter-title">Una carta para ti</h2>
-
-    <div class="ornament">❦ ✧ ❦</div>
-
-    <div class="letter-body" id="letterBody">
-
-      <p>
-        A ti, que te convertiste en una bonita casualidad...
-      </p>
-
-      <p>
-        A veces pienso en lo curioso que es el universo.
-        Entre tantos caminos posibles, tantas personas y
-        tantos instantes que pudieron ser diferentes,
-        terminamos coincidiendo.
-      </p>
-
-      <p>
-        Heráclito decía que todo fluye y que nada permanece
-        exactamente igual. Quizá tenía razón: el tiempo
-        cambia las cosas, transforma los momentos y nos
-        transforma también a nosotros. Pero hay encuentros
-        que, aunque ocurran en un instante, dejan algo
-        bonito que permanece en nuestra memoria.
-      </p>
-
-      <p>
-        Aristóteles hablaba de la amistad como una forma
-        de querer el bien del otro. Y me gusta pensar que
-        el cariño también tiene algo de eso: desear que
-        alguien sea feliz, acompañarlo en sus días buenos
-        y hacerle sentir que no está solo en los difíciles.
-      </p>
-
-      <p>
-        No sé si las cosas suceden por destino, por azar
-        o por una combinación de circunstancias que nunca
-        llegaremos a comprender del todo. Tal vez esa sea
-        precisamente la parte bonita: no tener todas las
-        respuestas y aun así querer descubrir lo que viene.
-      </p>
-
-      <p>
-        No puedo prometer que todos los días serán
-        perfectos, pero sí que quiero seguir construyendo
-        recuerdos contigo, aprender de cada momento y
-        encontrar motivos para sonreír a tu lado.
-      </p>
-
-      <p>
-        Porque, entre tantas casualidades de este universo,
-        qué bonito ha sido coincidir contigo.
-      </p>
-
-    </div>
-
-    <div class="letter-signature">
-      Tu persona favorita ❤️
-    </div>
-
-    <div class="wax-seal" id="waxSeal">♥</div>
-
-  </div>
-
-</section>
-
 
 <script>
-
 /* CIELO ANIMADO */
-
 const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
-
-let stars = [];
-let lanterns = [];
-let boatTime = 0;
+let stars = [], lanterns = [], boatTime = 0;
 
 function resize() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-
   stars = [];
-
   for (let i = 0; i < 130; i++) {
     stars.push({
       x: Math.random() * canvas.width,
@@ -740,7 +166,6 @@ function resize() {
     });
   }
 }
-
 window.addEventListener("resize", resize);
 resize();
 
@@ -750,52 +175,34 @@ function drawLantern(lantern) {
   ctx.fillStyle = "#ffb878";
   ctx.shadowBlur = 20;
   ctx.shadowColor = "#ff9e58";
-
   ctx.beginPath();
-  ctx.ellipse(
-    lantern.x,
-    lantern.y,
-    lantern.size * .55,
-    lantern.size,
-    0,
-    0,
-    Math.PI * 2
-  );
-
+  ctx.ellipse(lantern.x, lantern.y, lantern.size * .55, lantern.size, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }
 
 function drawScene() {
-  const w = canvas.width;
-  const h = canvas.height;
-
+  const w = canvas.width, h = canvas.height;
   ctx.clearRect(0, 0, w, h);
 
-  // Estrellas
   stars.forEach(star => {
     star.alpha += star.speed;
-
     const opacity = (Math.sin(star.alpha) + 1) / 2;
-
     ctx.fillStyle = `rgba(255,255,255,${opacity})`;
     ctx.beginPath();
     ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
     ctx.fill();
   });
 
-  // Luna
   ctx.save();
   ctx.shadowBlur = 35;
   ctx.shadowColor = "#fff2c6";
   ctx.fillStyle = "#fff1d0";
-
   ctx.beginPath();
   ctx.arc(w * .78, h * .19, 32, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // Montañas
   ctx.fillStyle = "#24233e";
   ctx.beginPath();
   ctx.moveTo(0, h * .65);
@@ -821,30 +228,20 @@ function drawScene() {
   ctx.closePath();
   ctx.fill();
 
-  // Lago
   ctx.fillStyle = "#17263b";
   ctx.fillRect(0, h * .76, w, h * .24);
 
-  // Reflejo
   ctx.save();
   ctx.globalAlpha = .2;
-
   for (let i = 0; i < 9; i++) {
-    const y = h * .79 + i * 9;
-    const width = 40 + i * 13;
-
+    const y = h * .79 + i * 9, width = 40 + i * 13;
     ctx.fillStyle = "#ffe7bd";
     ctx.fillRect(w * .78 - width / 2, y, width, 1.5);
   }
-
   ctx.restore();
 
-  // Barquita
   boatTime += .02;
-
-  const boatX = w * .35;
-  const boatY = h * .83 + Math.sin(boatTime) * 3;
-
+  const boatX = w * .35, boatY = h * .83 + Math.sin(boatTime) * 3;
   ctx.fillStyle = "#090e1d";
   ctx.beginPath();
   ctx.moveTo(boatX - 35, boatY);
@@ -853,252 +250,164 @@ function drawScene() {
   ctx.lineTo(boatX - 23, boatY + 12);
   ctx.closePath();
   ctx.fill();
-
   ctx.beginPath();
   ctx.arc(boatX, boatY - 12, 5, 0, Math.PI * 2);
   ctx.fill();
-
   ctx.fillRect(boatX - 4, boatY - 8, 8, 12);
 
-  // Farolillos
   if (lanterns.length < 14 && Math.random() < .025) {
     lanterns.push({
-      x: Math.random() * w,
-      y: h + 20,
+      x: Math.random() * w, y: h + 20,
       size: Math.random() * 10 + 8,
       speed: Math.random() * .5 + .3,
       drift: Math.random() * .5 - .25
     });
   }
-
   lanterns.forEach((lantern, index) => {
     lantern.y -= lantern.speed;
     lantern.x += lantern.drift;
     drawLantern(lantern);
-
-    if (lantern.y < -40) {
-      lanterns.splice(index, 1);
-    }
+    if (lantern.y < -40) lanterns.splice(index, 1);
   });
-
   requestAnimationFrame(drawScene);
 }
-
 drawScene();
 
-
-/* MÚSICA: ERES - CAFÉ TACVBA */
-
-let musicPlayer;
-let musicReady = false;
-
+/* CANCIÓN: ERES - CAFÉ TACVBA */
+let musicPlayer, musicReady = false, musicRequested = false;
 function onYouTubeIframeAPIReady() {
   musicPlayer = new YT.Player("youtubePlayer", {
-    width: "200",
-    height: "200",
+    width: "200", height: "200",
     videoId: "98Akpf1ph2o",
-
-    playerVars: {
-      autoplay: 0,
-      controls: 0,
-      playsinline: 1,
-      rel: 0
-    },
-
-    events: {
-      onReady: function() {
-        musicReady = true;
-      }
-    }
+    playerVars: {autoplay:0, controls:0, playsinline:1, rel:0},
+    events: {onReady: function() {
+      musicReady = true;
+      if (musicRequested) startMusic();
+    }}
   });
 }
-
 function startMusic() {
+  musicRequested = true;
   if (!musicReady || !musicPlayer) return;
-
   musicPlayer.setVolume(45);
   musicPlayer.playVideo();
 }
-
+function lowerMusicForVideo() {
+  if (musicReady && musicPlayer) musicPlayer.setVolume(15);
+}
 const youtubeScript = document.createElement("script");
 youtubeScript.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(youtubeScript);
 
-
-/* INICIO DE LA AVENTURA */
-
+/* INICIO */
 let storyStarted = false;
-
 function startStory() {
   if (storyStarted) return;
-
   storyStarted = true;
-
-  // La música comienza con el toque de la usuaria.
   startMusic();
-
-  setTimeout(() => {
-    startMovie();
-  }, 1200);
+  setTimeout(startMovie, 1200);
 }
 
-
 /* FOTOGRAFÍAS */
-
 const slides = document.querySelectorAll(".slide");
 const movieCounter = document.getElementById("counter");
 const progressBar = document.getElementById("progressBar");
-
 const slideDuration = 6500;
-let currentSlide = 0;
-let movieTimer;
+let currentSlide = 0, movieTimer;
 
 function startMovie() {
   document.getElementById("movie").classList.add("show");
-
-  document.getElementById("movie").scrollIntoView({
-    behavior: "smooth"
-  });
-
+  document.getElementById("movie").scrollIntoView({behavior:"smooth"});
   currentSlide = 0;
   showSlide(currentSlide);
 }
-
 function showSlide(index) {
-  slides.forEach(slide => {
-    slide.classList.remove("active");
-  });
-
+  slides.forEach(slide => slide.classList.remove("active"));
   slides[index].classList.add("active");
-
   movieCounter.textContent =
-    String(index + 1).padStart(2, "0") +
-    " / " +
-    String(slides.length).padStart(2, "0");
+    String(index + 1).padStart(2,"0") + " / " +
+    String(slides.length).padStart(2,"0");
 
   progressBar.style.transition = "none";
   progressBar.style.width = "0%";
-
   requestAnimationFrame(() => {
-    progressBar.style.transition =
-      `width ${slideDuration}ms linear`;
-
+    progressBar.style.transition = `width ${slideDuration}ms linear`;
     progressBar.style.width = "100%";
   });
 
   clearTimeout(movieTimer);
-
   movieTimer = setTimeout(() => {
     if (index < slides.length - 1) {
       currentSlide++;
       showSlide(currentSlide);
     } else {
-      finishMovie();
+      showLetter();
     }
   }, slideDuration);
 }
 
-
-/* VIDEO FINAL */
-
-function finishMovie() {
-  clearTimeout(movieTimer);
-
-  const videoScene = document.getElementById("videoScene");
-  const video = document.getElementById("ourVideo");
-
-  videoScene.classList.add("show");
-
-  videoScene.scrollIntoView({
-    behavior: "smooth"
-  });
-
-  video.currentTime = 0;
-
-  const playPromise = video.play();
-
-  if (playPromise !== undefined) {
-    playPromise.catch(error => {
-      console.log("El video necesita reproducirse manualmente:", error);
-    });
-  }
-}
-
-document.getElementById("ourVideo").addEventListener("ended", () => {
-  showFinalMessage();
-});
-
-
-/* MENSAJE FINAL */
-
-function showFinalMessage() {
-  const finalScene = document.getElementById("finalScene");
-
-  finalScene.classList.add("show");
-
-  finalScene.scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-
-/* CARTA */
-
+/* CARTA ANTES DEL VIDEO */
 let letterOpened = false;
-
 function showLetter() {
-  const letterScene = document.getElementById("letterScene");
-
-  letterScene.classList.add("show");
-
-  setTimeout(() => {
-    letterScene.scrollIntoView({
-      behavior: "smooth"
-    });
-  }, 200);
-
+  clearTimeout(movieTimer);
+  document.getElementById("letterScene").classList.add("show");
+  document.getElementById("letterScene").scrollIntoView({behavior:"smooth"});
   if (letterOpened) return;
-
   letterOpened = true;
 
   const letterBody = document.getElementById("letterBody");
-
-  const walker = document.createTreeWalker(
-    letterBody,
-    NodeFilter.SHOW_TEXT
-  );
-
+  const walker = document.createTreeWalker(letterBody, NodeFilter.SHOW_TEXT);
   const textNodes = [];
-
-  while (walker.nextNode()) {
-    textNodes.push(walker.currentNode);
-  }
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
 
   let index = 0;
-
   textNodes.forEach(node => {
-    const text = node.textContent;
     const fragment = document.createDocumentFragment();
-
-    for (const character of text) {
+    for (const character of node.textContent) {
       const span = document.createElement("span");
-
       span.textContent = character;
       span.style.animationDelay = `${index * 0.008}s`;
-
       fragment.appendChild(span);
       index++;
     }
-
     node.parentNode.replaceChild(fragment, node);
   });
 
   setTimeout(() => {
     document.getElementById("waxSeal").classList.add("show");
+    document.getElementById("letterNext").classList.add("show");
   }, index * 8 + 1000);
 }
 
-</script>
+/* VIDEO Y VOLUMEN */
+const ourVideo = document.getElementById("ourVideo");
+function startVideo() {
+  document.getElementById("videoScene").classList.add("show");
+  document.getElementById("videoScene").scrollIntoView({behavior:"smooth"});
+  lowerMusicForVideo();
+  ourVideo.currentTime = 0;
+  playOurVideo();
+}
+function playOurVideo() {
+  const playButton = document.getElementById("videoPlayButton");
+  ourVideo.play().then(() => {
+    playButton.classList.remove("show");
+  }).catch(() => {
+    playButton.classList.add("show");
+  });
+}
+ourVideo.addEventListener("ended", showFinalScene);
 
+/* FINAL: OSCURIDAD Y LÁMPARA */
+function showFinalScene() {
+  document.getElementById("finalScene").classList.add("show");
+  document.getElementById("finalScene").scrollIntoView({behavior:"smooth"});
+}
+function revealFinalMessage() {
+  document.getElementById("finalLamp").style.opacity = "0";
+  document.getElementById("finalLamp").style.pointerEvents = "none";
+  document.getElementById("finalContent").classList.add("revealed");
+}
+</script>
 </body>
 </html>
