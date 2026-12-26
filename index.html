@@ -6,6 +6,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Una noche para ti ❤️</title>
 
+/* ===== TERCERA ESCENA: CARTA ===== */
+
+#letterScene {
+  display: none;
+  min-height: 100svh;
+  padding: 65px 16px;
+  background:
+    radial-gradient(ellipse at top, #f5e5c8, transparent 65%),
+    linear-gradient(135deg, #38283a, #191a30);
+  justify-content: center;
+  align-items: center;
+}
+
+#letterScene.show {
+  display: flex;
+  animation: appear 1.5s ease;
+}
+
+.parchment {
+  position: relative;
+  width: min(100%, 760px);
+  padding: 65px clamp(23px, 7vw, 75px);
+  background:
+    radial-gradient(ellipse at 20% 15%, #fff9e9, transparent 55%),
+    linear-gradient(135deg, #f6e9ce, #ead9b9);
+  color: #55402f;
+  box-shadow: 0 25px 80px #0008;
+  border: 1px solid #c6a879;
+  outline: 1px solid #b18b59;
+  outline-offset: -9px;
+  animation: paperAppear 1.5s ease;
+}
+
+.parchment::before,
+.parchment::after {
+  content: "✦";
+  position: absolute;
+  color: #ae8951;
+  font-size: 25px;
+}
+
+.parchment::before {
+  top: 22px;
+  left: 24px;
+}
+
+.parchment::after {
+  bottom: 22px;
+  right: 24px;
+}
+
+.letter-top {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.letter-top .ornament {
+  color: #a47b42;
+  font-size: 23px;
+  letter-spacing: 9px;
+}
+
+.letter-top small {
+  display: block;
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #99794f;
+}
+
+.letter-top h2 {
+  font-weight: normal;
+  font-size: clamp(27px, 5vw, 38px);
+  margin-top: 17px;
+  color: #694438;
+}
+
+.letter-body {
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 2;
+  text-align: justify;
+}
+
+.letter-body p {
+  margin-bottom: 22px;
+}
+
+.letter-body .opening::first-letter {
+  float: left;
+  font-size: 65px;
+  line-height: .85;
+  padding-right: 9px;
+  color: #a36e45;
+}
+
+.letter-body strong {
+  color: #87534a;
+}
+
+.letter-divider {
+  text-align: center;
+  color: #aa8758;
+  letter-spacing: 10px;
+  margin: 30px 0;
+}
+
+.letter-signature {
+  text-align: right;
+  margin-top: 45px;
+  color: #86534d;
+}
+
+.letter-signature span {
+  display: block;
+  font-family: cursive;
+  font-size: 27px;
+  margin-top: 12px;
+}
+
+.letter-footer {
+  text-align: center;
+  margin-top: 45px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a0835d;
+}
+
+.continue-btn {
+  display: block;
+  margin: 35px auto 0;
+  padding: 14px 25px;
+  border: 1px solid #a47b42;
+  background: #754d50;
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+@keyframes paperAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 <style>
 * {
   margin: 0;
