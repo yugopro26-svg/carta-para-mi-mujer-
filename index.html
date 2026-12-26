@@ -28,8 +28,8 @@ button{font-family:inherit}
 #movie.show{display:flex;animation:appear 1.5s ease}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.5s ease,visibility 1.5s ease}
 .slide.active{opacity:1;visibility:visible}
-.slide img{position:absolute;left:50%;top:50%;width:100svh;height:100vw;max-width:none;max-height:none;object-fit:contain;background:#090713;transform:translate(-50%,-50%) rotate(90deg) scale(1);transition:transform 7s linear}
-.slide.active img{transform:translate(-50%,-50%) rotate(90deg) scale(1.04)}
+.slide img{position:absolute;left:50%;top:50%;width:100svh;height:100vw;max-width:none;max-height:none;object-fit:contain;background:#090713;transform:translate(-50%,-50%) rotate(270deg) scale(1);transition:transform 7s linear}
+.slide.active img{transform:translate(-50%,-50%) rotate(270deg) scale(1.04)}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.04) 70%)}
 .slide-caption{position:absolute;z-index:2;bottom:12%;left:50%;transform:translateX(-50%);width:90%;max-width:850px;text-align:center;color:#fff4ee;text-shadow:0 2px 15px #000;opacity:0}
 .slide.active .slide-caption{animation:captionIn 2.8s ease .8s forwards}
