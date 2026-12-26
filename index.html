@@ -11,8 +11,13 @@ body{background:#100d20;color:white;font-family:Georgia,serif;overflow-x:hidden}
 button{font-family:inherit}
 .main-button{border:1px solid #eac49b;background:linear-gradient(135deg,#a34e69,#70415d);color:white;border-radius:30px;padding:15px 28px;font-size:15px;cursor:pointer;box-shadow:0 0 20px #d18ba455;transition:.4s}
 .main-button:hover{transform:scale(1.06);box-shadow:0 0 30px #e9b4d0aa}
-#welcomeGate{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 35%,#49334f,#171329 62%,#090713);}\n.gate-content{width:min(760px,92%);}\n.gate-content h1{font-size:clamp(27px,5vw,45px);line-height:1.5;font-weight:normal;color:#fff2f5;text-shadow:0 0 20px #ffffff44;margin-bottom:22px;}\n.gate-content p{font-size:clamp(16px,2.5vw,21px);line-height:1.7;color:#e8cddd;margin-bottom:34px;}\n#scene1{display:none;position:relative;min-height:100vh;height:100svh;overflow:hidden;background:linear-gradient(to bottom,#090b20,#202044 55%,#49334f)}
-#scene1.show{display:block;animation:appear 1.8s ease}\n#sky{position:absolute;inset:0;width:100%;height:100%}
+#welcomeGate{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 35%,#49334f,#171329 62%,#090713)}
+.gate-content{width:min(760px,92%);margin:auto}
+.gate-content h1{font-size:clamp(27px,5vw,45px);line-height:1.35;font-weight:normal;color:#fff2f5;text-shadow:0 0 20px #ffffff44;margin-bottom:18px}
+.gate-content p{font-size:clamp(16px,2.5vw,21px);line-height:1.7;color:#e8cddd;margin:0 auto 28px;max-width:620px}
+#scene1{display:none;position:relative;min-height:100vh;height:100svh;overflow:hidden;background:linear-gradient(to bottom,#090b20,#202044 55%,#49334f)}
+#scene1.show{display:block;animation:appear 1.8s ease}
+#sky{position:absolute;inset:0;width:100%;height:100%}
 .intro-content{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);width:min(850px,92%);text-align:center;padding:20px}
 .intro-small{color:#e5c6db;font-size:14px;letter-spacing:3px;text-transform:uppercase;margin-bottom:30px;opacity:0;animation:appear 2s ease forwards}
 .intro-main{font-size:clamp(27px,5vw,49px);line-height:1.5;font-weight:normal;color:#fff2f5;text-shadow:0 0 20px #ffffff44;opacity:0;animation:appear 3s ease 1.5s forwards}
@@ -23,8 +28,8 @@ button{font-family:inherit}
 #movie.show{display:flex;animation:appear 1.5s ease}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.5s ease,visibility 1.5s ease}
 .slide.active{opacity:1;visibility:visible}
-.slide img{position:absolute;width:100%;height:100%;object-fit:contain;background:#090713;transform:scale(1);transition:transform 7s linear}
-.slide.active img{transform:scale(1.09)}
+.slide img{position:absolute;left:50%;top:50%;width:100svh;height:100vw;max-width:none;max-height:none;object-fit:contain;background:#090713;transform:translate(-50%,-50%) rotate(90deg) scale(1);transition:transform 7s linear}
+.slide.active img{transform:translate(-50%,-50%) rotate(90deg) scale(1.09)}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.04) 70%)}
 .slide-caption{position:absolute;z-index:2;bottom:12%;left:50%;transform:translateX(-50%);width:90%;max-width:850px;text-align:center;color:#fff4ee;text-shadow:0 2px 15px #000;animation:captionIn 1.5s ease}
 .slide-caption h2{font-size:clamp(25px,5vw,43px);font-weight:normal;margin-bottom:14px}
@@ -80,7 +85,15 @@ button{font-family:inherit}
 
 <div id="youtubePlayer"></div>
 
-<section id="welcomeGate">\n  <div class="gate-content">\n    <h1>Antes de comenzar... ❤️</h1>\n    <p>Y para disfrutar de esta experiencia, presiona el siguiente botón.</p>\n    <button class="main-button" onclick="beginExperience()">Comenzar ✨</button>\n  </div>\n</section>\n\n<section id="scene1">
+<section id="welcomeGate">
+  <div class="gate-content">
+    <h1>Antes de comenzar... ❤️</h1>
+    <p>Y para disfrutar de esta experiencia, presiona el siguiente botón.</p>
+    <button class="main-button" onclick="beginExperience()">Comenzar ✨</button>
+  </div>
+</section>
+
+<section id="scene1">
   <canvas id="sky"></canvas>
   <div class="intro-content">
     <div class="intro-small">Una pequeña historia para ti...</div>
@@ -298,6 +311,15 @@ function lowerMusicForVideo() {
 const youtubeScript = document.createElement("script");
 youtubeScript.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(youtubeScript);
+
+/* PANTALLA PREVIA: el primer clic habilita la música y muestra la escena original */
+function beginExperience() {
+  startMusic();
+  const gate = document.getElementById("welcomeGate");
+  const openingScene = document.getElementById("scene1");
+  gate.style.display = "none";
+  openingScene.classList.add("show");
+}
 
 /* INICIO */
 let storyStarted = false;
