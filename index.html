@@ -118,7 +118,7 @@ button{font-family:inherit}
   <div class="progress-track"><div id="progressBar"></div></div>
 </section>
 
-<!-- LA CARTA APARECE ANTES DEL VIDEO -->
+<!-- LA CARTA APARECE DESPUÉS DEL VIDEO -->
 <section id="letterScene">
   <div class="letter">
     <h2 class="letter-title">Una carta para ti</h2>
@@ -135,7 +135,7 @@ button{font-family:inherit}
     <div class="letter-signature">Tu persona favorita ❤️</div>
     <div class="wax-seal" id="waxSeal">♥</div>
     <div class="letter-next" id="letterNext">
-      <button class="main-button" onclick="startVideo()">Continuemos nuestra aventura ✨</button>
+      <button class="main-button" onclick="showFinalScene()">Llegamos al final de nuestra aventura ❤️</button>
     </div>
   </div>
 </section>
@@ -314,6 +314,10 @@ function startMusic() {
 function lowerMusicForVideo() {
   if (musicReady && musicPlayer) musicPlayer.setVolume(15);
 }
+function lowerMusicForLetter() {
+  // Música suave de fondo para que la carta se pueda leer cómodamente.
+  if (musicReady && musicPlayer) musicPlayer.setVolume(15);
+}
 const youtubeScript = document.createElement("script");
 youtubeScript.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(youtubeScript);
@@ -375,9 +379,7 @@ function startStory() {
   songStartClock = Date.now() - elapsed * 1000;
   songEndClock = Date.now() + remaining * 1000;
 
-  // Esta llamada faltaba: sin ella las fotografías nunca comenzaban.
-  startMovie();
-
+  // Comenzamos la secuencia de fotografías.
   startMovie();
 }
 
@@ -424,7 +426,7 @@ function showSlide(index) {
       currentSlide = index + 1;
       showSlide(currentSlide);
     } else {
-      showLetter();
+      startVideo();
     }
   }, photoDuration);
 }
@@ -433,6 +435,7 @@ function showSlide(index) {
 let letterOpened = false;
 function showLetter() {
   clearTimeout(movieTimer);
+  lowerMusicForLetter();
   document.getElementById("letterScene").classList.add("show");
   document.getElementById("letterScene").scrollIntoView({behavior:"smooth"});
   if (letterOpened) return;
@@ -464,7 +467,7 @@ function showLetter() {
   // Si no se pulsa el botón, la experiencia continúa automáticamente.
   clearTimeout(letterTimer);
   letterTimer = setTimeout(() => {
-    if (!document.getElementById("videoScene").classList.contains("show")) startVideo();
+    showFinalScene();
   }, letterDurationMs);
 }
 
@@ -490,17 +493,12 @@ function playOurVideo() {
 }
 
 ourVideo.addEventListener("ended", () => {
-  // El cierre se alinea con el final de la canción, aunque el video termine antes.
-  const wait = Math.max(0, songEndClock - Date.now());
-  clearTimeout(finalTimer);
-  finalTimer = setTimeout(showFinalScene, wait);
+  showLetter();
 });
 
-// Si el video tarda en cargar, no dejamos que la canción termine sin mostrar el cierre.
+// Si el video falla, la historia continúa hacia la carta.
 ourVideo.addEventListener("error", () => {
-  const wait = Math.max(0, songEndClock - Date.now());
-  clearTimeout(finalTimer);
-  finalTimer = setTimeout(showFinalScene, wait);
+  showLetter();
 });
 
 /* FINAL: OSCURIDAD Y LÁMPARA */
