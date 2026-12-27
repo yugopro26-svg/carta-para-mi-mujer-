@@ -373,7 +373,7 @@ function startStory() {
     ? ourVideo.duration : 15;
   const finalWindow = 12;
   // About 38 seconds per photo; let the letter occupy most of the remaining time.
-  photoDuration = 38000;
+  photoDuration = 30000;
   letterDurationMs = Math.max(42000, (remaining - (photoDuration * slides.length / 1000) - videoLength - finalWindow) * 1000);
 
   songStartClock = Date.now() - elapsed * 1000;
